@@ -107,7 +107,7 @@ Sebelum melatih model *machine learning*, diturunkan parameter fisik yang merepr
 
 ## 7. Struktur Repository
 ```
-├── EV_Thermal_Runaway_Prediction.ipynb              # Notebook utama Google Colab (kode + hasil + grafik)
+├── ADKP_EV.ipynb                                    # Notebook utama Google Colab (kode + hasil + grafik)
 ├── EV_Battery_Charging_TR_Dataset_with_Notes.csv    # Dataset publik Kaggle (500 baris x 24 kolom)
 ├── Images/                                          # Folder grafik hasil visualisasi untuk README
 │   ├── ev_tr_exploration_analysis.png
