@@ -1,0 +1,104 @@
+# Prediksi Risiko & Sistem Peringatan Dini *Thermal Runaway* pada Pengisian Baterai EV
+
+**Pemodelan Hybrid *First Principle* Termo-Elektrik & *Gradient Boosting* untuk Keselamatan Proses Sistem Penyimpanan Energi**
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/elzebrejv87/adkp-ev-thermal-runaway/blob/main/EV_Thermal_Runaway_Prediction.ipynb)
+
+- **Penyusun:** Farid Azhar (NPM: 2506564121)
+- **Program Studi:** Manajemen Keselamatan Proses — S2 Teknik Kimia, Universitas Indonesia
+- **Mata Kuliah:** Analisa Data dan Keselamatan Proses (ADKP)
+
+---
+
+## 1. Latar Belakang & Tujuan Proyek
+
+Pengisian cepat (*fast charging*) pada sistem baterai kendaraan listrik (*Electric Vehicle* / EV) dan sistem penyimpanan energi baterai (*Battery Energy Storage System* / BESS) memiliki risiko tinggi mengalami **kegagalan termal berantai (*thermal runaway*)**. Peningkatan resistansi internal sel, arus pengisian berlebih, tingginya *State of Charge* (SOC), serta kebocoran kelembapan dapat memicu reaksi eksotermik dekomposisi lapisan *Solid Electrolyte Interphase* (SEI), kenaikan tekanan internal sel, *venting* gas beracun/mudah terbakar, hingga kebakaran.
+
+Proyek ini membangun sistem pemodelan prediktif berbasis **pendekatan hybrid (*First Principle Engineering* + *Machine Learning*)** untuk:
+1. **Mengkuantifikasi probabilitas *thermal runaway* (`TR_Probability`)** secara kontinu menggunakan model regresi (*Ridge*, *Random Forest*, dan *Gradient Boosting*).
+2. **Mengklasifikasikan tingkat peringatan dini bahaya (`EventFlag`: `Watch`, `Warning`, `Alarm`, `Runaway`)** sebagai dasar intervensi *Battery Management System* (BMS) dan sistem proteksi keselamatan proses.
+3. **Mengidentifikasi faktor fisika-kimia paling dominan** yang memicu eskalasi risiko *thermal runaway*.
+
+---
+
+## 2. Dataset & Eksplorasi Data
+
+- **Sumber Data:** Kaggle — *EV Battery Charging & Thermal Runaway Dataset* (`EV_Battery_Charging_TR_Dataset_with_Notes.csv`).
+- **Ukuran & Kelengkapan:** **500 baris × 24 kolom** (`0,09 MB`), lengkap tanpa nilai kosong (*missing values*).
+- **Cakupan Sistem:** 10 unit pengisi daya (`CH1`–`CH10`), 50 sel baterai (`CELL1`–`CELL50`), mencakup 4 tahap pengisian (`Handshake`, `Parameter_Config`, `Recharge`, `End_Of_Charge`).
+
+### Distribusi Kelas Bahaya (`EventFlag`)
+
+| Kelas Bahaya | Jumlah Sampel | Proporsi | Rentang `TR_Probability` | Rata-rata `MaxTemp_C` | Tindakan Pengendalian Keselamatan |
+| :--- | ---: | ---: | :---: | :---: | :--- |
+| **Watch** | 24 | 4,8% | $0{,}247 - 0{,}392$ | $31{,}24\text{ }^\circ\text{C}$ | Operasi normal; pemantauan telemetri BMS berkelanjutan. |
+| **Warning** | 145 | 29,0% | $0{,}406 - 0{,}698$ | $42{,}89\text{ }^\circ\text{C}$ | Peningkatan suhu/SOC; aktivasi pendinginan aktif & *current derating*. |
+| **Alarm** | 179 | 35,8% | $0{,}700 - 0{,}899$ | $54{,}31\text{ }^\circ\text{C}$ | Pemanasan kritis / anomali resistansi; isolasi modul & peringatan operator. |
+| **Runaway** | 152 | 30,4% | $0{,}902 - 1{,}000$ | $63{,}99\text{ }^\circ\text{C}$ | Bahaya *thermal runaway* akut; pemutusan kontaktor darurat (*emergency trip*) & aktivasi pemadam. |
+
+![Analisis Eksplorasi Keselamatan Proses & Rezim Thermal Runaway](Images/ev_tr_exploration_analysis.png)
+
+---
+
+## 3. Formulasi *First Principle* & Metodologi
+
+### A. Rekayasa Fitur Fisika-Termal (*First Principle Feature Engineering*)
+Sebelum melatih model *machine learning*, diturunkan parameter fisik yang merepresentasikan mekanisme pembangkitan panas dan stres mekanis sel baterai:
+
+1. **Pembangkitan Panas Joule Internal (*Joule Heating Power*):**
+   $$P_{\text{Joule}} = I_{\text{charge}}^2 \cdot R_{\text{internal}} \quad [\text{Watt}]$$
+2. **Gradien Termal terhadap Lingkungan ($\Delta T_{\text{amb}}$):**
+   $$\Delta T_{\text{amb}} = T_{\max} - T_{\text{ambient}} \quad [^\circ\text{C}]$$
+3. **Ketidakseragaman Suhu Internal Sel ($\Delta T_{\text{cell}}$):**
+   $$\Delta T_{\text{cell}} = T_{\max} - T_{\min} \quad [^\circ\text{C}]$$
+4. **Indeks Stres Termo-Barometrik Ternormalisasi ($I_{TP}$):**
+   $$I_{TP} = \left(\frac{T_{\max}}{60{,}0\text{ }^\circ\text{C}}\right) \times \left(\frac{P_{\text{internal}}}{101{,}325\text{ kPa}}\right)$$
+
+### B. Arsitektur Pemodelan *Machine Learning*
+- **Pencegahan *Data Leakage*:** Kolom identitas (`Timestamp`, `ChargerID`, `CellID`) serta catatan pasca-insiden (`Notes`) dikeluarkan dari fitur pelatihan.
+- **Pra-pemrosesan:** Fitur numerik distandarkan menggunakan `StandardScaler`, sedangkan fitur kategorik (`ChargingStage`, `BMS_Status`) dikodekan menggunakan `OneHotEncoder`.
+- **Pembagian Data & Validasi:** Data dibagi secara *stratified* (**80% data latih**, **20% data uji**) dan dievaluasi dengan **5-Fold Cross-Validation**.
+
+---
+
+## 4. Hasil Evaluasi Model
+
+### A. Kinerja Regresi (`TR_Probability`)
+
+| Model Regresi | 5-Fold CV $R^2$ | Test $R^2$ | Test MAE | Test RMSE |
+| :--- | :---: | :---: | :---: | :---: |
+| Ridge Regression ($\alpha = 1{,}0$) | 0,9499 | 0,9592 | 0,0293 | 0,0382 |
+| Random Forest Regressor | 0,9708 | 0,9752 | 0,0225 | 0,0298 |
+| **Gradient Boosting Regressor** | **0,9740** | **0,9798** | **0,0206** | **0,0269** |
+
+### B. Kinerja Klasifikasi Tingkat Bahaya (`EventFlag`)
+
+| Model Klasifikasi | 5-Fold CV Accuracy | Test Accuracy | Precision (`Runaway`) | Recall (`Runaway`) | F1-Score (`Runaway`) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Random Forest Classifier | 80,25% | 81,00% | 0,88 | 0,93 | 0,90 |
+| **Gradient Boosting Classifier** | **85,25%** | **87,00%** | **0,90** | **0,93** | **0,92** |
+
+### C. Temuan Utama & Kontribusi Fitur
+- **Akurasi Prediksi Tinggi:** *Gradient Boosting Regressor* mampu memprediksi probabilitas *thermal runaway* dengan **$R^2 = 0{,}9798$** dan galat rata-rata absolut hanya **$0{,}0206$** (2,06%).
+- **Peran Kunci Fitur *First Principle*:** Berdasarkan analisis *feature importance*, **SOC (`SOC_%`, 43,5%)**, **gradien suhu lingkungan (`DeltaT_Ambient_C`, 15,0%)**, dan **indeks stres termo-barometrik (`Thermal_Pressure_Index`, 13,7%)** menyumbang lebih dari **72%** daya prediksi model.
+- **Keandalan Deteksi Kritis:** Pada kelas bahaya tertinggi (`Runaway`), model klasifikasi mencapai **Recall 93,3%** (28 dari 30 kejadian *runaway* pada data uji berhasil dideteksi tanpa lolos ke kelas rendah).
+
+![Evaluasi Model Hybrid First Principle + Gradient Boosting](Images/ev_tr_model_evaluation.png)
+
+---
+
+## 5. Keterbatasan Analisis
+1. **Ukuran Sampel Terbatas (500 Baris):** Dataset publik ini memiliki 500 observasi dengan kelas minoritas `Watch` sebanyak 24 sampel (4,8%), sehingga kinerja klasifikasi pada kelas `Watch` masih sensitif terhadap variasi sampel uji.
+2. **Data Snapshot Non-Sekuensial:** Meskipun memiliki kolom `Timestamp`, nilai suhu dan arus antar-baris berasal dari kombinasi beberapa unit *charger* dan sel (`CH1`–`CH10`, `CELL1`–`CELL50`), sehingga laju perubahan terhadap waktu ($dT/dt$) diwakili oleh gradien spasial/termal (`DeltaT_Ambient_C` dan `Cell_Temp_Spread_C`).
+
+---
+
+## 6. Cara Menjalankan di Google Colab
+
+1. Klik tombol biru **Open in Colab** di bagian atas halaman ini untuk membuka [`EV_Thermal_Runaway_Prediction.ipynb`](EV_Thermal_Runaway_Prediction.ipynb).
+2. Dataset dimuat otomatis dari repositori GitHub melalui tautan *raw*:
+   ```python
+   import pandas as pd
+
+   url_csv = "[https://raw.githubusercontent.com/elzebrejv87/adkp-ev-thermal-runaway/main/EV_Battery_Charging_TR_Dataset_with_Notes.csv](https://raw.githubusercontent.com/elzebrejv87/adkp-ev-thermal-runaway/main/EV_Battery_Charging_TR_Dataset_with_Notes.csv)"
+   df = pd.read_csv(url_csv)
