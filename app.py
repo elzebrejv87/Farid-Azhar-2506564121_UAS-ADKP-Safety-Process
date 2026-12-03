@@ -23,7 +23,7 @@ st.markdown(
     "**Penyusun:** Farid Azhar (NPM: 2506564121) — S2 Manajemen Keselamatan Proses, Universitas Indonesia"
 )
 
-URL_CSV = "https://raw.githubusercontent.com/elzebrejv87/adkp-ev-thermal-runaway/main/EV_Battery_Charging_TR_Dataset_with_Notes.csv"
+URL_CSV = "https://raw.githubusercontent.com/elzebrejv87/tugas-ADKP-EV-Battery-Charging/refs/heads/main/EV_Battery_Charging_TR_Dataset_with_Notes.csv"
 
 def add_first_principle_features(data: pd.DataFrame) -> pd.DataFrame:
     df_feat = data.copy()
