@@ -14,7 +14,7 @@
 
 Pengisian cepat (*fast charging*) pada sistem baterai kendaraan listrik (*Electric Vehicle* / EV) dan sistem penyimpanan energi baterai (*Battery Energy Storage System* / BESS) memiliki risiko tinggi mengalami **kegagalan termal berantai (*thermal runaway*)**. Peningkatan resistansi internal sel, arus pengisian berlebih, tingginya *State of Charge* (SOC), serta kebocoran kelembapan dapat memicu reaksi eksotermik dekomposisi lapisan *Solid Electrolyte Interphase* (SEI), kenaikan tekanan internal sel, *venting* gas beracun/mudah terbakar, hingga kebakaran.
 
-Proyek ini membangun sistem pemodelan prediktif berbasis **pendekatan hybrid (*First Principle Engineering* + *Machine Learning*)** untuk:
+Proyek ini membangun sistem pemodelan prediktif berbasis **pendekatan hybrid (*First Principle Engineering* + *Machine Learning*)** menggunakan dataset terbuka dari **Kaggle** untuk:
 1. **Mengkuantifikasi probabilitas *thermal runaway* (`TR_Probability`)** secara kontinu menggunakan model regresi (*Ridge*, *Random Forest*, dan *Gradient Boosting*).
 2. **Mengklasifikasikan tingkat peringatan dini bahaya (`EventFlag`: `Watch`, `Warning`, `Alarm`, `Runaway`)** sebagai dasar intervensi *Battery Management System* (BMS) dan sistem proteksi keselamatan proses.
 3. **Mengidentifikasi faktor fisika-kimia paling dominan** yang memicu eskalasi risiko *thermal runaway*.
@@ -23,7 +23,7 @@ Proyek ini membangun sistem pemodelan prediktif berbasis **pendekatan hybrid (*F
 
 ## 2. Dataset & Eksplorasi Data
 
-- **Sumber Data:** Kaggle — *EV Battery Charging & Thermal Runaway Dataset* (`EV_Battery_Charging_TR_Dataset_with_Notes.csv`).
+- **Sumber Data:** Dataset terbuka dari platform **Kaggle** — [*EV Battery Charging & Thermal Runaway Dataset*](https://www.kaggle.com/datasets/zara2099/ev-battery-charging-and-thermal-runaway-dataset) (file: `EV_Battery_Charging_TR_Dataset_with_Notes.csv`), bersifat publik dan non-rahasia (*non-confidential*).
 - **Ukuran & Kelengkapan:** **500 baris × 24 kolom** (`0,09 MB`), lengkap tanpa nilai kosong (*missing values*).
 - **Cakupan Sistem:** 10 unit pengisi daya (`CH1`–`CH10`), 50 sel baterai (`CELL1`–`CELL50`), mencakup 4 tahap pengisian (`Handshake`, `Parameter_Config`, `Recharge`, `End_Of_Charge`).
 
@@ -88,7 +88,7 @@ Sebelum melatih model *machine learning*, diturunkan parameter fisik yang merepr
 ---
 
 ## 5. Keterbatasan Analisis
-1. **Ukuran Sampel Terbatas (500 Baris):** Dataset publik ini memiliki 500 observasi dengan kelas minoritas `Watch` sebanyak 24 sampel (4,8%), sehingga kinerja klasifikasi pada kelas `Watch` masih sensitif terhadap variasi sampel uji.
+1. **Ukuran Sampel Terbatas (500 Baris):** Dataset publik dari Kaggle ini memiliki 500 observasi dengan kelas minoritas `Watch` sebanyak 24 sampel (4,8%), sehingga kinerja klasifikasi pada kelas `Watch` masih sensitif terhadap variasi sampel uji.
 2. **Data Snapshot Non-Sekuensial:** Meskipun memiliki kolom `Timestamp`, nilai suhu dan arus antar-baris berasal dari kombinasi beberapa unit *charger* dan sel (`CH1`–`CH10`, `CELL1`–`CELL50`), sehingga laju perubahan terhadap waktu ($dT/dt$) diwakili oleh gradien spasial/termal (`DeltaT_Ambient_C` dan `Cell_Temp_Spread_C`).
 
 ---
@@ -96,7 +96,7 @@ Sebelum melatih model *machine learning*, diturunkan parameter fisik yang merepr
 ## 6. Cara Menjalankan di Google Colab
 
 1. Klik tombol biru **Open in Colab** di bagian atas halaman ini untuk membuka [`EV_Thermal_Runaway_Prediction.ipynb`](EV_Thermal_Runaway_Prediction.ipynb).
-2. Dataset dimuat otomatis dari repositori GitHub melalui tautan *raw*:
+2. Dataset yang diambil dari Kaggle dimuat otomatis dari repositori GitHub melalui tautan *raw*:
    ```python
    import pandas as pd
 
