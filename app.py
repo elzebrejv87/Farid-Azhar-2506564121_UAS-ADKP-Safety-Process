@@ -26,7 +26,7 @@ st.markdown(
 
 LOCAL_CSV = "EV_Battery_Charging_TR_Dataset_with_Notes.csv"
 RAW_URLS = [
-    "https://raw.githubusercontent.com/elzebrejv87/tugas-adkp-ev-battery-charging/main/EV_Battery_Charging_TR_Dataset_with_Notes.csv",
+    "https://raw.githubusercontent.com/elzebrejv87/Farid-Azhar-2506564121_UAS-ADKP-Safety-Process/main/EV_Battery_Charging_TR_Dataset_with_Notes.csv",
     "https://raw.githubusercontent.com/elzebrejv87/adkp-ev-thermal-runaway/main/EV_Battery_Charging_TR_Dataset_with_Notes.csv",
 ]
 
