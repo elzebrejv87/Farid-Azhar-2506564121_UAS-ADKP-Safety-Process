@@ -2,7 +2,7 @@
 
 **Pemodelan Hybrid *First Principle* Termo-Elektrik & *Gradient Boosting* untuk Keselamatan Proses Sistem Penyimpanan Energi**
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/elzebrejv87/adkp-ev-thermal-runaway/blob/main/EV_Thermal_Runaway_Prediction.ipynb)
+[![Open In Colab](https://colab.research.google.com/github/elzebrejv87/tugas-ADKP-EV-Battery-Charging/blob/main/ADKP_EV.ipynb)
 
 - **Penyusun:** Farid Azhar (NPM: 2506564121)
 - **Program Studi:** Manajemen Keselamatan Proses — S2 Teknik Kimia, Universitas Indonesia
