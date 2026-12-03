@@ -2,7 +2,7 @@
 
 **Pemodelan Hybrid *First Principle* Termo-Elektrik & *Gradient Boosting* untuk Keselamatan Proses Sistem Penyimpanan Energi**
 
-[![Open In Colab](https://colab.research.google.com/github/elzebrejv87/tugas-ADKP-EV-Battery-Charging/blob/main/ADKP_EV.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/elzebrejv87/tugas-ADKP-EV-Battery-Charging/blob/main/ADKP_EV.ipynb)
 
 - **Penyusun:** Farid Azhar (NPM: 2506564121)
 - **Program Studi:** Manajemen Keselamatan Proses — S2 Teknik Kimia, Universitas Indonesia
@@ -96,9 +96,29 @@ Sebelum melatih model *machine learning*, diturunkan parameter fisik yang merepr
 ## 6. Cara Menjalankan di Google Colab
 
 1. Klik tombol biru **Open in Colab** di bagian atas halaman ini untuk membuka [`EV_Thermal_Runaway_Prediction.ipynb`](EV_Thermal_Runaway_Prediction.ipynb).
-2. Dataset yang diambil dari Kaggle dimuat otomatis dari repositori GitHub melalui tautan *raw*:
+2. Dataset Kaggle otomatis dibaca dari repositori ini melalui perintah:
    ```python
-   import pandas as pd
+   df = pd.read_csv("[https://raw.githubusercontent.com/elzebrejv87/adkp-ev-thermal-runaway/main/EV_Battery_Charging_TR_Dataset_with_Notes.csv](https://raw.githubusercontent.com/elzebrejv87/adkp-ev-thermal-runaway/main/EV_Battery_Charging_TR_Dataset_with_Notes.csv)")
 
-   url_csv = "[https://raw.githubusercontent.com/elzebrejv87/adkp-ev-thermal-runaway/main/EV_Battery_Charging_TR_Dataset_with_Notes.csv](https://raw.githubusercontent.com/elzebrejv87/adkp-ev-thermal-runaway/main/EV_Battery_Charging_TR_Dataset_with_Notes.csv)"
-   df = pd.read_csv(url_csv)
+3. Pilih Runtime → Run all untuk menjalankan seluruh tahapan pra-pemrosesan, pelatihan model, dan visualisasi grafik.
+
+---
+
+## 7. Struktur Repository
+```
+├── EV_Thermal_Runaway_Prediction.ipynb              # Notebook utama Google Colab (kode + hasil + grafik)
+├── EV_Battery_Charging_TR_Dataset_with_Notes.csv    # Dataset publik Kaggle (500 baris x 24 kolom)
+├── Images/                                          # Folder grafik hasil visualisasi untuk README
+│   ├── ev_tr_exploration_analysis.png
+│   └── ev_tr_model_evaluation.png
+└── README.md                                        # Dokumentasi lengkap model & panduan eksekusi
+```
+
+---
+
+## 8. Referensi
+1. zara2099 (2025) *EV Battery Charging & Thermal Runaway Dataset* [Dataset]. Kaggle. Tersedia di: https://www.kaggle.com/datasets/zara2099/ev-battery-charging-and-thermal-runaway-dataset (Diakses: 3 Desember 2026).
+2. Feng, X., Ouyang, M., Liu, X., Lu, L., Xia, Y., & He, X. (2018) 'Thermal runaway mechanism of lithium ion battery for electric vehicles: A review', *Energy Storage Materials*, 10, pp. 246–267.
+3. Friedman, J. H. (2001) 'Greedy function approximation: A gradient boosting machine', *The Annals of Statistics*, 29(5), pp. 1189–1232.
+4. UL 9540A / NFPA 855 (2023) *Standard for Test Method for Evaluating Thermal Runaway Fire Propagation in Battery Energy Storage Systems*.
+5. Center for Chemical Process Safety (CCPS) (2017) *Guidelines for Safe Automation of Chemical Processes*. 2nd edn. New York: AIChE / John Wiley & Sons.
