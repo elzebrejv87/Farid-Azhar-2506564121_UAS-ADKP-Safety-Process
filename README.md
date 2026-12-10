@@ -135,3 +135,34 @@ Sebelum melatih model *machine learning*, diturunkan parameter fisik yang merepr
 
    url = "[https://raw.githubusercontent.com/elzebrejv87/Farid-Azhar-2506564121_UAS-ADKP-Safety-Process/main/EV_Battery_Charging_TR_Dataset_with_Notes.csv](https://raw.githubusercontent.com/elzebrejv87/Farid-Azhar-2506564121_UAS-ADKP-Safety-Process/main/EV_Battery_Charging_TR_Dataset_with_Notes.csv)"
    df = pd.read_csv(url)
+3. Pilih Runtime → Run all untuk menjalankan seluruh tahapan pra-pemrosesan, pelatihan model, evaluasi, dan visualisasi grafik secara berurutan tanpa bergantung pada path lokal.
+
+---
+
+## 7. Struktur Repository
+```
+├── ADKP_EV.ipynb                                    # Notebook utama Google Colab (kode + hasil + grafik)
+├── EV_Battery_Charging_TR_Dataset_with_Notes.csv    # Dataset publik Kaggle (500 baris x 24 kolom)
+├── Images/                                          # Folder grafik hasil visualisasi untuk README
+│   ├── ev_tr_exploration_analysis.png
+│   └── ev_tr_model_evaluation.png
+├── app.py                                           # Aplikasi dashboard interaktif Streamlit
+├── requirements.txt                                 # Daftar dependensi pustaka Python
+└── README.md                                        # Dokumentasi lengkap model & panduan eksekusi
+```
+---
+
+## 8. Referensi
+Literatur & Standar Keselamatan Proses :
+1. zara2099 (2025) EV Battery Charging & Thermal Runaway Dataset [Dataset]. Kaggle. Tersedia di: https://www.kaggle.com/datasets/zara2099/ev-battery-charging-and-thermal-runaway-dataset (Diakses: 3 Desember 2026).
+2. Feng, X., Ouyang, M., Liu, X., Lu, L., Xia, Y., & He, X. (2018) 'Thermal runaway mechanism of lithium ion battery for electric vehicles: A review', Energy Storage Materials, 10, pp. 246–267.
+3. Friedman, J. H. (2001) 'Greedy function approximation: A gradient boosting machine', The Annals of Statistics, 29(5), pp. 1189–1232.
+4. UL 9540A / NFPA 855 (2023) Standard for Test Method for Evaluating Thermal Runaway Fire Propagation in Battery Energy Storage Systems.
+5. Center for Chemical Process Safety (CCPS) (2017) Guidelines for Safe Automation of Chemical Processes. 2nd edn. New York: AIChE / John Wiley & Sons.
+
+Dokumentasi Pustaka Python & Platform
+1. Pedregosa, F. et al. (2011) Scikit-learn: Machine Learning in Python. Dokumentasi resmi: https://scikit-learn.org/stable/
+2. McKinney, W. (2010) pandas: Data Structures for Statistical Computing in Python. Dokumentasi resmi: https://pandas.pydata.org/
+3. Harris, C. R. et al. (2020) Array programming with NumPy. Dokumentasi resmi: https://numpy.org/doc/
+4. Hunter, J. D. (2007) Matplotlib: A 2D Graphics Environment. Dokumentasi resmi: https://matplotlib.org/
+5. Streamlit Inc. Streamlit Documentation. Tersedia di: https://docs.streamlit.io/
