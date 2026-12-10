@@ -9,6 +9,20 @@
 - **Program Studi:** Manajemen Keselamatan Proses — S2 Teknik Kimia, Universitas Indonesia
 - **Mata Kuliah:** Analisa Data dan Keselamatan Proses (ADKP)
 
+> [!CAUTION]
+> **Disclaimer Keselamatan Proses:** Model ini merupakan prototipe komputasi untuk tujuan akademik dan *early-warning screening* berdasarkan dataset publik (500 sampel). Hasil prediksi tidak menggantikan pengujian fisik/eksperimental (seperti pengujian propagasi *thermal runaway* sesuai UL 9540A / IEC 62619), *HAZOP/LOPA*, maupun penetapan batas aman proteksi akhir tanpa verifikasi rekayasa lanjutan.
+
+## Daftar Isi
+
+- [1. Latar Belakang & Tujuan Proyek](#1-latar-belakang--tujuan-proyek)
+- [2. Dataset, Parameter Input & Eksplorasi Data](#2-dataset-parameter-input--eksplorasi-data)
+- [3. Formulasi *First Principle* & Metodologi](#3-formulasi-first-principle--metodologi)
+- [4. Hasil Evaluasi Model](#4-hasil-evaluasi-model)
+- [5. Keterbatasan & Rekomendasi Validasi](#5-keterbatasan--rekomendasi-validasi)
+- [6. Cara Menjalankan di Google Colab](#6-cara-menjalankan-di-google-colab)
+- [7. Struktur Repository](#7-struktur-repository)
+- [8. Referensi](#8-referensi)
+
 ---
 
 ## 1. Latar Belakang & Tujuan Proyek
@@ -22,11 +36,23 @@ Proyek ini membangun sistem pemodelan prediktif berbasis **pendekatan hybrid (*F
 
 ---
 
-## 2. Dataset & Eksplorasi Data
+## 2. Dataset, Parameter Input & Eksplorasi Data
 
 - **Sumber Data:** Dataset terbuka dari platform **Kaggle** — [*EV Battery Charging & Thermal Runaway Dataset*](https://www.kaggle.com/datasets/zara2099/ev-battery-charging-and-thermal-runaway-dataset) (file: `EV_Battery_Charging_TR_Dataset_with_Notes.csv`), bersifat publik dan non-rahasia (*non-confidential*).
 - **Ukuran & Kelengkapan:** **500 baris × 24 kolom** (`0,09 MB`), lengkap tanpa nilai kosong (*missing values*).
 - **Cakupan Sistem:** 10 unit pengisi daya (`CH1`–`CH10`), 50 sel baterai (`CELL1`–`CELL50`), mencakup 4 tahap pengisian (`Handshake`, `Parameter_Config`, `Recharge`, `End_Of_Charge`).
+
+### Parameter Input Utama & Makna Fisika-Kimia
+
+| Variabel / Fitur | Satuan / Tipe | Peran & Makna Keselamatan Proses |
+| :--- | :---: | :--- |
+| `SOC_%` | `%` | *State of Charge*; tingkat pengisian energi tersimpan yang memengaruhi cadangan energi termal/kimia saat terjadi gangguan. |
+| `MaxTemp_C` & `MinTemp_C` | `°C` | Suhu maksimum dan minimum sel; indikator eskalasi panas menuju dekomposisi eksotermik dan *thermal runaway*. |
+| `AmbientTemp_C` | `°C` | Suhu lingkungan sekitar; menentukan gradien pelepasan panas sel ke lingkungan. |
+| `InternalResistance_mOhm` | `mΩ` | Resistansi internal sel; kenaikan nilai menandakan degradasi/penuaan dan memicu pemanasan Joule lebih besar. |
+| `ChargingCurrent_A` & `Voltage_V` | `A`, `V` | Arus dan tegangan pengisian; menentukan laju daya listrik dan beban termal selama proses pengisian. |
+| `InternalPressure_kPa` | `kPa` | Tekanan internal sel; meningkat akibat akumulasi gas dekomposisi sebelum *venting*/ruptur. |
+| `ChargingStage` & `BMS_Status` | Kategorik | Tahap pengisian dan status kontrol BMS yang mencerminkan kondisi operasi saat observasi. |
 
 ### Distribusi Kelas Bahaya (`EventFlag`)
 
@@ -88,9 +114,15 @@ Sebelum melatih model *machine learning*, diturunkan parameter fisik yang merepr
 
 ---
 
-## 5. Keterbatasan Analisis
+## 5. Keterbatasan & Rekomendasi Validasi
+
+### Keterbatasan Analisis
 1. **Ukuran Sampel Terbatas (500 Baris):** Dataset publik dari Kaggle ini memiliki 500 observasi dengan kelas minoritas `Watch` sebanyak 24 sampel (4,8%), sehingga kinerja klasifikasi pada kelas `Watch` masih sensitif terhadap variasi sampel uji.
 2. **Data Snapshot Non-Sekuensial:** Meskipun memiliki kolom `Timestamp`, nilai suhu dan arus antar-baris berasal dari kombinasi beberapa unit *charger* dan sel (`CH1`–`CH10`, `CELL1`–`CELL50`), sehingga laju perubahan terhadap waktu ($dT/dt$) diwakili oleh gradien spasial/termal (`DeltaT_Ambient_C` dan `Cell_Temp_Spread_C`).
+
+### Rekomendasi Validasi Lanjutan
+- **Validasi Deret Waktu Kontinu:** Menguji model pada data *time-series* beresolusi tinggi per sel untuk mengevaluasi laju kenaikan suhu ($dT/dt$) dan *lead time* peringatan dini sebelum *thermal runaway*.
+- **Kalibrasi Ambang Batas Proteksi:** Mengkalibrasi ambang batas `TR_Probability` dan `EventFlag` dengan parameter kimia sel spesifik, data uji termal skala sel/modul, serta aturan *safety interlock* BMS di lapangan.
 
 ---
 
@@ -100,28 +132,6 @@ Sebelum melatih model *machine learning*, diturunkan parameter fisik yang merepr
 2. Dataset otomatis dibaca dari repositori ini melalui perintah:
    ```python
    import pandas as pd
-   url = "[https://raw.githubusercontent.com/elzebrejv87/Farid-Azhar-2506564121_UAS-ADKP-Safety Process/main/EV_Battery_Charging_TR_Dataset_with_Notes.csv](https://raw.githubusercontent.com/elzebrejv87/Farid-Azhar-2506564121_UAS-ADKP-Safety-Process/main/EV_Battery_Charging_TR_Dataset_with_Notes.csv)"
+
+   url = "[https://raw.githubusercontent.com/elzebrejv87/Farid-Azhar-2506564121_UAS-ADKP-Safety-Process/main/EV_Battery_Charging_TR_Dataset_with_Notes.csv](https://raw.githubusercontent.com/elzebrejv87/Farid-Azhar-2506564121_UAS-ADKP-Safety-Process/main/EV_Battery_Charging_TR_Dataset_with_Notes.csv)"
    df = pd.read_csv(url)
-
-3. Pilih Runtime → Run all untuk menjalankan seluruh tahapan pra-pemrosesan, pelatihan model, dan visualisasi grafik.
-
----
-
-## 7. Struktur Repository
-```
-├── ADKP_EV.ipynb                                    # Notebook utama Google Colab (kode + hasil + grafik)
-├── EV_Battery_Charging_TR_Dataset_with_Notes.csv    # Dataset publik Kaggle (500 baris x 24 kolom)
-├── Images/                                          # Folder grafik hasil visualisasi untuk README
-│   ├── ev_tr_exploration_analysis.png
-│   └── ev_tr_model_evaluation.png
-└── README.md                                        # Dokumentasi lengkap model & panduan eksekusi
-```
-
----
-
-## 8. Referensi
-1. zara2099 (2025) *EV Battery Charging & Thermal Runaway Dataset* [Dataset]. Kaggle. Tersedia di: https://www.kaggle.com/datasets/zara2099/ev-battery-charging-and-thermal-runaway-dataset (Diakses: 3 Desember 2026).
-2. Feng, X., Ouyang, M., Liu, X., Lu, L., Xia, Y., & He, X. (2018) 'Thermal runaway mechanism of lithium ion battery for electric vehicles: A review', *Energy Storage Materials*, 10, pp. 246–267.
-3. Friedman, J. H. (2001) 'Greedy function approximation: A gradient boosting machine', *The Annals of Statistics*, 29(5), pp. 1189–1232.
-4. UL 9540A / NFPA 855 (2023) *Standard for Test Method for Evaluating Thermal Runaway Fire Propagation in Battery Energy Storage Systems*.
-5. Center for Chemical Process Safety (CCPS) (2017) *Guidelines for Safe Automation of Chemical Processes*. 2nd edn. New York: AIChE / John Wiley & Sons.
