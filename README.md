@@ -141,14 +141,14 @@ Sebelum melatih model *machine learning*, diturunkan parameter fisik yang merepr
 
 ## 7. Struktur Repository
 ```
-├── ADKP_EV.ipynb                                    # Notebook utama Google Colab (kode + hasil + grafik)
-├── EV_Battery_Charging_TR_Dataset_with_Notes.csv    # Dataset publik Kaggle (500 baris x 24 kolom)
-├── Images/                                          # Folder grafik hasil visualisasi untuk README
+├── ADKP_EV.ipynb                                    
+├── EV_Battery_Charging_TR_Dataset_with_Notes.csv    
+├── Images/                                          
 │   ├── ev_tr_exploration_analysis.png
 │   └── ev_tr_model_evaluation.png
-├── app.py                                           # Aplikasi dashboard interaktif Streamlit
-├── requirements.txt                                 # Daftar dependensi pustaka Python
-└── README.md                                        # Dokumentasi lengkap model & panduan eksekusi
+├── app.py                                           
+├── requirements.txt                                 
+└── README.md                                        
 ```
 ---
 
