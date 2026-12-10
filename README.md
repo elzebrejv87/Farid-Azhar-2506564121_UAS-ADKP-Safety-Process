@@ -96,10 +96,15 @@ Sebelum melatih model *machine learning*, diturunkan parameter fisik yang merepr
 
 ## 6. Cara Menjalankan di Google Colab
 
-1. Klik tombol biru **Open in Colab** di bagian atas halaman ini untuk membuka [`EV_Thermal_Runaway_Prediction.ipynb`](EV_Thermal_Runaway_Prediction.ipynb).
-2. Dataset Kaggle otomatis dibaca dari repositori ini melalui perintah:
+## 6. Cara Menjalankan di Google Colab
+
+1. Klik tombol biru **Open in Colab** di bagian atas halaman ini untuk membuka [`ADKP_EV.ipynb`](ADKP_EV.ipynb).
+2. Dataset otomatis dibaca dari repositori ini melalui perintah:
    ```python
-   df = pd.read_csv("[https://raw.githubusercontent.com/elzebrejv87/adkp-ev-thermal-runaway/main/EV_Battery_Charging_TR_Dataset_with_Notes.csv](https://raw.githubusercontent.com/elzebrejv87/adkp-ev-thermal-runaway/main/EV_Battery_Charging_TR_Dataset_with_Notes.csv)")
+   import pandas as pd
+
+   url = "[https://raw.githubusercontent.com/elzebrejv87/Farid-Azhar-2506564121_UAS-ADKP-Safety-Process/main/EV_Battery_Charging_TR_Dataset_with_Notes.csv](https://raw.githubusercontent.com/elzebrejv87/Farid-Azhar-2506564121_UAS-ADKP-Safety-Process/main/EV_Battery_Charging_TR_Dataset_with_Notes.csv)"
+   df = pd.read_csv(url)
 
 3. Pilih Runtime → Run all untuk menjalankan seluruh tahapan pra-pemrosesan, pelatihan model, dan visualisasi grafik.
 
