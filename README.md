@@ -96,14 +96,11 @@ Sebelum melatih model *machine learning*, diturunkan parameter fisik yang merepr
 
 ## 6. Cara Menjalankan di Google Colab
 
-## 6. Cara Menjalankan di Google Colab
-
 1. Klik tombol biru **Open in Colab** di bagian atas halaman ini untuk membuka [`ADKP_EV.ipynb`](ADKP_EV.ipynb).
 2. Dataset otomatis dibaca dari repositori ini melalui perintah:
    ```python
    import pandas as pd
-
-   url = "[https://raw.githubusercontent.com/elzebrejv87/Farid-Azhar-2506564121_UAS-ADKP-Safety-Process/main/EV_Battery_Charging_TR_Dataset_with_Notes.csv](https://raw.githubusercontent.com/elzebrejv87/Farid-Azhar-2506564121_UAS-ADKP-Safety-Process/main/EV_Battery_Charging_TR_Dataset_with_Notes.csv)"
+   url = "[https://raw.githubusercontent.com/elzebrejv87/Farid-Azhar-2506564121_UAS-ADKP-Safety Process/main/EV_Battery_Charging_TR_Dataset_with_Notes.csv](https://raw.githubusercontent.com/elzebrejv87/Farid-Azhar-2506564121_UAS-ADKP-Safety-Process/main/EV_Battery_Charging_TR_Dataset_with_Notes.csv)"
    df = pd.read_csv(url)
 
 3. Pilih Runtime → Run all untuk menjalankan seluruh tahapan pra-pemrosesan, pelatihan model, dan visualisasi grafik.
